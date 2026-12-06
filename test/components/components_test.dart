@@ -65,6 +65,22 @@ void main() {
     expect(find.text('New'), findsOneWidget);
   });
 
+  testWidgets('YakBadge xs with leading renders', (tester) async {
+    await tester.pumpWidget(
+      wrap(
+        const YakBadge(
+          label: 'Basic',
+          size: YakBadgeSize.xs,
+          variant: YakBadgeVariant.dark,
+          leading: Icons.class_outlined,
+        ),
+      ),
+    );
+
+    expect(find.text('Basic'), findsOneWidget);
+    expect(find.byIcon(Icons.class_outlined), findsOneWidget);
+  });
+
   testWidgets('YakAccordion expands on tap', (tester) async {
     await tester.pumpWidget(
       wrap(const YakAccordion(title: 'Details', child: Text('Hidden content'))),
